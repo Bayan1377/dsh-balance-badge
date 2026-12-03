@@ -3,6 +3,8 @@
 Баланс аккаунта DeepSeek, всегда видимый в подвале боковой панели — рядом с шестерёнкой
 настроек, без захода в «Настройки → Аккаунт».
 
+**Репозиторий:** <https://github.com/Bayan1377/dsh-balance-badge> · **npm:** `@bayan1377/dsh-balance-badge`
+
 ## Что показывает
 
 - Сумму по каждому кошельку в формате карточки баланса: два знака после точки,
@@ -36,7 +38,25 @@
 
 ## Установка
 
-Нужны Node.js 20+ и `pnpm` (DSH ставит плагины через него):
+**Одной командой с GitHub** — без Node.js, pnpm и `dsh plugin`: скрипт сам положит пакет
+в профиль и допишет его в загрузку.
+
+```powershell
+irm https://raw.githubusercontent.com/Bayan1377/dsh-balance-badge/main/install.ps1 | iex
+```
+
+Что делает `install.ps1`:
+
+- копирует код в `~/.dsh/profiles/node_modules/@bayan1377/dsh-balance-badge`
+  (через git, а если git нет — скачивает ZIP с GitHub);
+- дописывает зависимость и имя `@bayan1377/dsh-balance-badge` в `dsh.profile.bundles`
+  профиля, прежний `package.json` сохраняет рядом в `.bak-файл`;
+- ставит ссылку пакета в `node_modules` профиля.
+
+После этого **полностью перезапустить DSH**. Повторный запуск обновляет код и не плодит
+дубли в списке. Если ZIP распакован руками — `install.ps1 -FromLocal`.
+
+**Штатным способом** (нужны Node.js 20+ и `pnpm`):
 
 ```powershell
 dsh plugin --profile desktop add @bayan1377/dsh-balance-badge
